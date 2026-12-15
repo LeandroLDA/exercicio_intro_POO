@@ -6,9 +6,10 @@ class ColetorDados:
 
     def adicionar_sensor(self, sensor):
         if not isinstance(sensor, Sensor):
-            raise TypeError("Tipo inválido.")
-        else:
-            self._sensores.append(sensor)
+            raise TypeError("Tipo inválido")
+        if sensor in self._sensores:
+            raise ValueError(f"Sensor com tag '{sensor.tag}' já cadastrado")
+        self._sensores.append(sensor)
                 
     def listar_alarmes(self):        
         alarmes = [s for s in self._sensores if s.em_alarme()]

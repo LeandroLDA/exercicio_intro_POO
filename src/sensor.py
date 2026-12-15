@@ -6,7 +6,17 @@ class Sensor:
         self.faixa_max = faixa_max
         self.leituras = []
         
+    @classmethod
+    def from_config(cls, texto):
+        tag, faixa_min, faixa_max = texto.split(";")
+        sensor = cls(tag = tag.strip(), faixa_min = float(faixa_min), faixa_max = float(faixa_max))
+        return sensor
         
+    def __eq__(self, other):
+        if not isinstance (other, Sensor):
+            return NotImplemented
+        return self.tag == other.tag
+                        
     def registrar_leitura(self, valor):
         if not isinstance(valor, (int, float)):
             raise TypeError(f"O valor deve ser numérico.")
@@ -28,12 +38,12 @@ class Sensor:
     
     def __str__(self):
         if self.em_alarme():
-            return f"{self.tag!r} - Última leitura: {self.ultima_leitura} {self.unidade!r}, (ALARME)."
+            return f"{self.tag} - Última leitura: {self.ultima_leitura} {self.unidade}, (ALARME)."
         else:
-            return f"{self.tag!r} - Última leitura: {self.ultima_leitura} {self.unidade!r}, (Normal)."
+            return f"{self.tag} - Última leitura: {self.ultima_leitura} {self.unidade}, (Normal)."
     
     def __repr__(self):
-        return f"Sensor(tag={self.tag}, unidade={self.unidade}, faixa_min={self.faixa_min}, faixa_max={self.faixa_max})"
+        return f"Sensor(tag={self.tag!r}, unidade={self.unidade!r}, faixa_min={self.faixa_min}, faixa_max={self.faixa_max})"
 
 class SensorPressao(Sensor):
     def  __init__(self, tag, faixa_min, faixa_max):
